@@ -1,36 +1,210 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QR-Based Attendance System
 
-## Getting Started
+A web-based attendance system built with **Next.js** that allows instructors to take attendance using QR codes. Students simply scan a QR code, enter their information, and submit their attendance.
 
-First, run the development server:
+This project was created as an experiment in modern web development and demonstrates how QR codes can simplify classroom attendance.
+
+> **Note**
+>
+> The current version is a prototype. Future versions will include rotating QR tokens, session validation, authentication, and enhanced security.
+
+---
+
+## Features
+
+* 📱 QR code-based attendance
+* 👨‍🏫 Dedicated teacher page
+* 👨‍🎓 Student attendance page
+* ⚡ Built with Next.js App Router
+* 🔄 REST API for attendance submission
+* 🎯 Simple and lightweight interface
+* ☁️ Ready for deployment on Vercel
+
+---
+
+## Tech Stack
+
+* Next.js
+* React
+* TypeScript
+* QRCode
+* Vercel
+
+---
+
+## Project Structure
+
+```text
+app/
+├── teacher/
+│   └── page.tsx
+├── join/
+│   └── page.tsx
+├── api/
+│   └── join/
+│       └── route.ts
+└── ...
+```
+
+---
+
+## How It Works
+
+### Teacher
+
+The instructor opens the **Teacher** page.
+
+A QR code is generated and displayed on the screen.
+
+Students scan the QR code using their mobile devices.
+
+---
+
+### Student
+
+After scanning the QR code, students are redirected to the attendance page.
+
+They enter:
+
+* Full Name
+* Student Number
+
+The information is then sent to the backend through a POST request.
+
+Example request:
+
+```json
+{
+  "name": "John Doe",
+  "studentNo": "202300001",
+  "lesson": "EE4078"
+}
+```
+
+If the request is accepted, attendance is successfully recorded.
+
+---
+
+## Running Locally
+
+Clone the repository.
+
+```bash
+git clone https://github.com/your-username/attendance-qr.git
+```
+
+Go to the project directory.
+
+```bash
+cd attendance-qr
+```
+
+Install dependencies.
+
+```bash
+npm install
+```
+
+Run the development server.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## API
 
-To learn more about Next.js, take a look at the following resources:
+### POST `/api/join`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Registers a student's attendance.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Request Body
 
-## Deploy on Vercel
+```json
+{
+  "name": "John Doe",
+  "studentNo": "202300001",
+  "lesson": "EE4078"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Example Success Response
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```json
+{
+  "success": true
+}
+```
+
+Example Error Response
+
+```json
+{
+  "error": "Attendance session not found."
+}
+```
+
+---
+
+## Future Improvements
+
+The following features are planned:
+
+* Dynamic QR codes
+* QR code refresh every 2 seconds
+* One-time QR tokens
+* Teacher authentication
+* Student authentication
+* Attendance history
+* Export attendance to Excel/CSV
+* SQLite or PostgreSQL integration
+* Duplicate attendance prevention
+* Attendance time limits
+* Classroom location verification
+* Responsive mobile interface
+* Admin dashboard
+
+---
+
+## Security Ideas
+
+To prevent attendance fraud, future versions may include:
+
+* Rotating QR tokens
+* Token expiration after a few seconds
+* Server-side session validation
+* One attendance per student
+* Signed QR tokens
+* IP or network validation
+* Device fingerprint verification
+
+---
+
+## Deployment
+
+The project can be deployed easily using **Vercel**.
+
+```bash
+npm run build
+```
+
+Deploy the project using the Vercel dashboard or CLI.
+
+---
+
+## License
+
+This project is released under the MIT License.
+
+---
+
+## Disclaimer
+
+This project was developed for educational purposes and experimentation with QR-based attendance systems. It is not intended for production use without additional security mechanisms.
